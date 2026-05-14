@@ -9,7 +9,7 @@ import ExperienceCard from "@/components/ExperienceCard";
 
 
 export default function Home() {
-  const latestBlogs = getAllPosts("blog", "/blogs").slice(0, 3);
+  const latestBlogs = getAllPosts("blogs", "/blogs").slice(0, 3);
   const latestProjects = getAllPosts("projects", "/projects").slice(0, 2);
 
 

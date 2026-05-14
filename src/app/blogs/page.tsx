@@ -8,6 +8,6 @@ export const metadata: Metadata = {
 };
 
 export default function BlogsPage() {
-  const posts = getAllPosts("blog", "/blogs");
+  const posts = getAllPosts("blogs", "/blogs");
   return <PostList posts={posts} title="Thoughts & Writings" />;
 }
