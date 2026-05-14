@@ -32,14 +32,15 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${playfair.variable} antialiased`} suppressHydrationWarning>
       <body className="min-h-screen flex flex-col relative transition-colors duration-300">
+        <Analytics />
         <ThemeProvider>
           <NoiseOverlay />
           <NavbarWrapper />
-          {/* <SmoothScroll> */}
+          <SmoothScroll>
             <PageTransition>
               {children}
             </PageTransition>
-          {/* </SmoothScroll> */}
+          </SmoothScroll>
         </ThemeProvider>
       </body>
     </html>
