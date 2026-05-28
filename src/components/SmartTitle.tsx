@@ -9,7 +9,7 @@ export default function SmartTitle({ title }: { title: string }) {
   ];
 
   return (
-    <h1 className="flex flex-wrap justify-center items-baseline gap-x-3 md:gap-x-5 gap-y-1 md:gap-y-2 max-w-5xl mx-auto leading-[0.85] text-6xl md:text-[8rem]">
+    <h1 className="flex flex-wrap justify-center items-baseline gap-x-3 md:gap-x-5 gap-y-1 md:gap-y-2 max-w-5xl mx-auto leading-[0.85] text-3xl md:text-[4rem]">
       {words.map((word, i) => {
         const cleanWord = word.toLowerCase();
         const isConnector = connectorWords.includes(cleanWord);
