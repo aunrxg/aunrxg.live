@@ -1,6 +1,14 @@
 import React from "react";
 
-export default function SmartTitle({ title }: { title: string }) {
+export default function SmartTitle({ 
+  title, 
+  slug, 
+  isList = false 
+}: { 
+  title: string; 
+  slug?: string; 
+  isList?: boolean; 
+}) {
   const words = title.split(" ");
 
   // List of words that should typically act as connectors (often lowercase serif italic in this style)
@@ -8,8 +16,17 @@ export default function SmartTitle({ title }: { title: string }) {
     "for", "in", "and", "the", "to", "of", "a", "an", "with", "on", "at", "by", "is",
   ];
 
+  const HeadingTag = isList ? "h2" : "h1";
+  const containerClassName = isList
+    ? "flex flex-wrap justify-start items-baseline gap-x-2 gap-y-1 leading-tight text-2xl md:text-3xl font-medium"
+    : "flex flex-wrap justify-center items-baseline gap-x-3 md:gap-x-5 gap-y-1 md:gap-y-2 max-w-5xl mx-auto leading-[0.7] text-3xl md:text-[4rem]";
+
+
   return (
-    <h1 className="flex flex-wrap justify-center items-baseline gap-x-3 md:gap-x-5 gap-y-1 md:gap-y-2 max-w-5xl mx-auto leading-[0.85] text-3xl md:text-[4rem]">
+    <HeadingTag 
+      style={slug ? ({ viewTransitionName: `title-${slug}` } as React.CSSProperties) : undefined}
+      className={containerClassName}
+    >
       {words.map((word, i) => {
         const cleanWord = word.toLowerCase();
         const isConnector = connectorWords.includes(cleanWord);
@@ -63,6 +80,6 @@ export default function SmartTitle({ title }: { title: string }) {
           </span>
         );
       })}
-    </h1>
+    </HeadingTag>
   );
 }

@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { PostMeta } from "@/lib/mdx";
+import { ViewTransition } from "react";
 
 export default function PostList({ posts, title }: { posts: PostMeta[], title: string }) {
   return (
@@ -33,7 +34,9 @@ export default function PostList({ posts, title }: { posts: PostMeta[], title: s
                         {post.formattedDate}
                       </time>
                       <Link href={post.url} className="text-2xl md:text-3xl font-medium group-hover:text-[#61afef] transition-colors inline-block">
-                        {post.title}
+                        <ViewTransition name={`title-${post.slug}`}>
+                          {post.title}
+                        </ViewTransition>
                       </Link>
                     </div>
                     <div className="flex gap-3 items-center mt-7 ml-4 shrink-0">

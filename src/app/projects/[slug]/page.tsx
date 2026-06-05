@@ -1,5 +1,6 @@
 import { compileMDX } from "next-mdx-remote/rsc";
 import { MDXComponents } from "@/components/mdx/MDXComponents";
+import SmartTitle from "@/components/SmartTitle";
 import fs from "fs";
 import path from "path";
 import Link from "next/link";
@@ -7,6 +8,7 @@ import { ArrowLeft } from "lucide-react";
 import matter from "gray-matter";
 import { format, parseISO } from "date-fns";
 import { Metadata } from "next";
+import { ViewTransition } from "react";
 
 type Props = {
   params: Promise<{ slug: string }>;
