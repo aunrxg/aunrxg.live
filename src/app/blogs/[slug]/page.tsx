@@ -1,5 +1,6 @@
 import { compileMDX } from "next-mdx-remote/rsc";
 import { MDXComponents } from "@/components/mdx/MDXComponents";
+import SmartTitle from "@/components/SmartTitle";
 import fs from "fs";
 import path from "path";
 import Link from "next/link";
@@ -71,7 +72,14 @@ export default async function BlogPost({ params }: Props) {
     ogImage?: string;
   }>({
     source,
-    components: MDXComponents,
+    components: {
+      ...MDXComponents,
+      h1: (props: any) => (
+        <div className="mb-12 mt-8 w-[110%] -ml-[5%]">
+          <SmartTitle title={props.children} slug={slug} />
+        </div>
+      ),
+    },
     options: { parseFrontmatter: true },
   });
 
