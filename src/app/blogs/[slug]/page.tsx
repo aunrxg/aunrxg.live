@@ -36,7 +36,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: data.title,
       description: data.summary,
       images: data.ogImage ? [{ url: data.ogImage }] : [],
+      url: `https://aunrxg.live/blogs/${slug}`,
+      siteName: "Anurag Poddar",
+      type: "article",
+      locale: "en_US",
     },
+    twitter: {
+      card: "summary_large_image",
+      title: data.title,
+      description: data.summary,
+      images: data.ogImage ? [{ url: data.ogImage }] : [],
+      creator: "@aunrxg",
+    }
   };
 }
 
